@@ -1,4 +1,4 @@
-"""HW1: inspect this process through Python's OS interface and Linux procfs."""
+"""Show this process's IDs, environment and open file descriptors."""
 
 import os
 
@@ -22,7 +22,6 @@ def main():
         try:
             destination = os.readlink(f"/proc/self/fd/{descriptor}")
         except FileNotFoundError:
-            # listdir's own directory descriptor can close before the readlink.
             print(f"  {descriptor} (closed before inspection)")
         else:
             print(f"  {descriptor} -> {destination}")
